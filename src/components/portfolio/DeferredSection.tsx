@@ -50,11 +50,7 @@ const DeferredSection = memo(
           if (idle !== undefined) {
             const c = (window as unknown as { cancelIdleCallback?: (h: number) => void })
               .cancelIdleCallback;
-            if (c) {
-              c(idle);
-            } else {
-              clearTimeout(idle);
-            }
+            c ? c(idle) : clearTimeout(idle);
           }
         };
       }
