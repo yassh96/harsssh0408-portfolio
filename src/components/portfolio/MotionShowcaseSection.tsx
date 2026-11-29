@@ -126,7 +126,9 @@ const VideoCard = memo(({
       if (el.currentTime === 0) {
         try {
           el.currentTime = 0.5;
-        } catch (e) {}
+        } catch {
+          // ignore seek restriction if not ready
+        }
       }
       playVideo();
     };
@@ -256,7 +258,11 @@ const VideoCard = memo(({
                 const v = e.currentTarget;
                 v.muted = true;
                 if (v.currentTime === 0) {
-                  try { v.currentTime = 0.5; } catch (err) {}
+                  try {
+                    v.currentTime = 0.5;
+                  } catch {
+                    // ignore seek error
+                  }
                 }
                 v.play().catch(() => {});
               }}
